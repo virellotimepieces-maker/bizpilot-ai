@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Field } from "@/components/field";
 import { SiteFooter } from "@/components/site-footer";
@@ -41,7 +41,7 @@ export function LoginForm() {
       <main className="mx-auto max-w-md px-4 py-12">
         <Card>
           <CardHeader className="border-b">
-            <CardTitle>Sign in</CardTitle>
+            <h1 className="font-heading text-xl tracking-tight">Sign in</h1>
             <CardDescription>Use the email you used to create your Bizlyro AI account.</CardDescription>
           </CardHeader>
           <CardContent className="pt-4">

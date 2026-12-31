@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Field } from "@/components/field";
 import { PasswordInput } from "@/components/password-input";
@@ -70,7 +70,7 @@ export function SignupForm() {
       <main className="mx-auto max-w-md px-4 py-12">
         <Card>
           <CardHeader className="border-b">
-            <CardTitle>Create your Bizlyro AI account</CardTitle>
+            <h1 className="font-heading text-xl tracking-tight">Create your Bizlyro AI account</h1>
             <CardDescription>
               One business workspace is created with your account. Subscribe to Bizlyro AI to
               unlock the dashboard and website widget.
