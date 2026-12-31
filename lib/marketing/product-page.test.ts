@@ -76,7 +76,7 @@ describe("product launch page", () => {
     const bizlyro = publicSitemapUrls(BIZLYRO_PUBLIC_ORIGIN).map((entry) => entry.url);
     assert.equal(bizlyro.includes(`${BIZLYRO_PUBLIC_ORIGIN}/product`), true);
     assert.match(sitemapXml(BIZLYRO_PUBLIC_ORIGIN), /<loc>https:\/\/bizlyro\.com\/product<\/loc><lastmod>2026-10-07<\/lastmod>/);
-    assert.equal(publicSitemapUrls().some((entry) => entry.url.endsWith("/product")), false);
+    assert.equal(publicSitemapUrls().some((entry) => entry.url.endsWith("/product")), true);
     const jsonLd = JSON.stringify(productPageJsonLd());
     assert.match(jsonLd, /"@type":"WebPage"/);
     assert.match(jsonLd, /"@type":"FAQPage"/);

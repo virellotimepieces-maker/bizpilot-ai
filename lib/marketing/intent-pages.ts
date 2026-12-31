@@ -50,7 +50,7 @@ export const INTENT_PAGES: readonly SeoLandingPage[] = [
           `The plan is ${PLAN_PRICE} for one workspace, one website widget, and ${PLAN_REPLIES} AI-generated customer replies in a billing month. When the allowance is used, AI answers pause and the visitor is offered a person. There is no automatic overage charge.`,
         ],
         links: [
-          { href: "/ai-lead-capture-for-small-business", label: "AI lead capture for small business" },
+          { href: "/ai-lead-capture-for-small-business", label: "AI lead capture chatbot" },
           { href: "/#pricing", label: "Pricing" },
         ],
       },
@@ -131,8 +131,8 @@ export const INTENT_PAGES: readonly SeoLandingPage[] = [
     ],
     relatedHeading: "Related ways to use the same assistant",
     related: [
-      { href: "/ai-customer-service-assistant", label: "AI customer service assistant" },
-      { href: "/ai-lead-capture-for-small-business", label: "AI lead capture for small business" },
+      { href: "/ai-customer-service-assistant", label: "AI customer service chatbot" },
+      { href: "/ai-lead-capture-for-small-business", label: "AI lead capture chatbot" },
       { href: "/ai-website-chatbot-for-small-business", label: "AI website chatbot for small business" },
       { href: "/signup", label: "Get started for $29.99/month" },
     ],
@@ -262,7 +262,7 @@ export const INTENT_PAGES: readonly SeoLandingPage[] = [
     relatedHeading: "Install, leads, and local questions",
     related: [
       { href: "/ai-chatbot-for-small-business", label: "AI chatbot for small business" },
-      { href: "/ai-lead-capture-for-small-business", label: "AI lead capture for small business" },
+      { href: "/ai-lead-capture-for-small-business", label: "AI lead capture chatbot" },
       { href: "/ai-chatbot-for-local-businesses", label: "AI chatbot for local businesses" },
       { href: "/demo", label: "Open the local demo" },
     ],
@@ -271,15 +271,15 @@ export const INTENT_PAGES: readonly SeoLandingPage[] = [
   },
   {
     path: "/ai-lead-capture-for-small-business",
-    label: "AI lead capture for small business",
-    intent: "AI lead capture for small business",
-    title: "AI Lead Capture for Small Business — Bizlyro AI",
+    label: "AI lead capture chatbot",
+    intent: "AI lead capture chatbot",
+    title: "AI Lead Capture Chatbot — Bizlyro AI",
     description:
-      "Bizlyro AI is an AI lead capture for small business websites. It answers published questions and stores name, email, and the request.",
+      "Bizlyro AI is an AI lead capture chatbot for small business websites. It answers published questions and stores name, email, and the request.",
     eyebrow: "Leads",
-    h1: "AI lead capture for small business that still answers the question",
+    h1: "AI lead capture chatbot that still answers the question",
     lede:
-      "A form can collect a name and lose the reason someone wrote. AI lead capture for small business, in Bizlyro, answers what you have published and keeps the contact details and the request for you to review. " +
+      "A form can collect a name and lose the reason someone wrote. An AI lead capture chatbot, in Bizlyro, answers what you have published and keeps the contact details and the request for you to review. " +
       HONEST,
     previewHeading: "A request, not a finished sale",
     previewNote:
@@ -288,7 +288,7 @@ export const INTENT_PAGES: readonly SeoLandingPage[] = [
       {
         heading: "The form ended the conversation too early",
         paragraphs: [
-          "Small businesses lose leads when the only path is “send us a message.” The visitor wanted to know if you cover their neighborhood, what a published package includes, or whether a date is even something you take. They leave an email, or they do not. Nobody answered the question that made them willing to share it. A website assistant can give the published answer 24/7 and still store the lead.",
+          "Small businesses lose leads when the only path is “send us a message.” The visitor wanted to know if you cover their neighborhood, what a published package includes, or whether a date is even something you take. They leave an email, or they do not. Nobody answered the question that made them willing to share it. An AI lead capture chatbot can give the published answer 24/7 and still store the lead.",
           "Bizlyro AI can answer that published part in the website widget and then store the next step. Name, email, and the request show up in Leads. A quote row is a request you review. It is not an invoice and it is not a price the assistant was allowed to invent.",
         ],
         links: [
@@ -370,7 +370,7 @@ export const INTENT_PAGES: readonly SeoLandingPage[] = [
     faqsHeading: "Lead capture questions",
     faqs: [
       {
-        question: "Does AI lead capture for small business replace my form?",
+        question: "Does an AI lead capture chatbot replace my form?",
         answer:
           "It can sit on the site and answer published questions before taking contact details. You can keep a form. The chat is for visitors who still have a question.",
       },
@@ -399,6 +399,132 @@ export const INTENT_PAGES: readonly SeoLandingPage[] = [
     closeBody: `Create an account and subscribe to Bizlyro AI for ${PLAN_PRICE}. Publish the offers you want repeated, and review every lead yourself.`,
   },
   {
+    path: "/ai-chatbot-for-hvac-companies",
+    label: "AI chatbot for HVAC companies",
+    intent: "AI chatbot for HVAC companies",
+    title: "AI Chatbot for HVAC Companies — Bizlyro AI",
+    description:
+      "Bizlyro AI is an AI chatbot for HVAC companies. It answers published hours and service areas, then stores the service request for you.",
+    eyebrow: "HVAC companies",
+    h1: "An AI chatbot for HVAC companies that takes the service request",
+    lede:
+      "Heating and cooling sites get questions when the office is closed and the crew is already on a call. An AI chatbot for HVAC companies can repeat the hours, service area, and visit facts you published, and it can hold the homeowner’s request. It does not diagnose equipment, invent a repair price, or dispatch a technician. " +
+      HONEST,
+    previewHeading: "A service request waiting for the office",
+    previewNote:
+      "The sample chat can repeat a published diagnostic fee and must refuse a repair total that was never written down. The names are not live customers.",
+    sections: [
+      {
+        heading: "The website still asks after the last truck leaves",
+        paragraphs: [
+          "An HVAC company site gets “Do you service my ZIP?”, “Are you open Saturday?”, and “My heat is out — can someone come?” while the owner is on another job. A contact form stores a name. It does not say whether the address is inside the published service area or what the visitor should do if the question is urgent.",
+          "Bizlyro AI answers from the towns, hours, and services you put in Knowledge. If the area is listed, the widget can say so. If it is not listed, the assistant should not guess that you will drive there. It can still take the address, the equipment note, and the contact details as a lead.",
+        ],
+        links: [
+          { href: "/ai-lead-capture-for-small-business", label: "AI lead capture chatbot" },
+          { href: "/ai-chatbot-for-contractors", label: "AI chatbot for contractors" },
+        ],
+      },
+      {
+        heading: "Example: a published diagnostic fee, not a made-up repair",
+        paragraphs: [
+          "You publish that a diagnostic visit is a set fee and that system replacements are quoted on site. A homeowner asks what a furnace repair will cost. The chatbot can repeat the diagnostic fee and say the repair price needs a visit. It must not invent a parts total, a same-day promise, or a seasonal tune-up coupon.",
+          "The name, email, address, and the problem description can sit in Leads. You decide the next step. The chatbot does not mark the job booked and does not send a contract.",
+        ],
+      },
+      {
+        heading: "No heat and gas smells stay with a person",
+        paragraphs: [
+          "Urgent notes are not a script the widget should finish alone. If you published after-hours instructions, the chat can repeat those lines and then hand the thread to Inbox. If you did not publish an emergency policy, the assistant should not invent one. Complaints, safety issues, and “talk to a person” pause AI.",
+          "A time is written to Google Calendar only when that workspace has connected it and the visitor confirms an open slot. Without that connection, an appointment request stays a request. The chat must not pretend a technician is reserved.",
+        ],
+        links: [{ href: "/ai-customer-service-assistant", label: "AI customer service chatbot" }],
+      },
+      {
+        heading: "What the office still handles",
+        paragraphs: [
+          `Bizlyro AI is ${PLAN_PRICE} for one HVAC company, one website widget, and ${PLAN_REPLIES} AI replies in the billing month. When replies run out, AI pauses. There is no automatic overage charge. Get started creates the account before you subscribe.`,
+          "You still confirm the visit, price the repair, and decide whether a call is an emergency. The widget does not read gauges, order parts, or tell a homeowner a system is safe to run. It captures the request so the office can follow up.",
+        ],
+      },
+    ],
+    benefitsHeading: "What an HVAC company can put on the site",
+    benefits: [
+      {
+        title: "Service-area answers after hours",
+        body: "Published towns, hours, and services can be repeated 24/7. An unlisted ZIP is not treated as a yes.",
+      },
+      {
+        title: "The request keeps the actual problem",
+        body: "Leads hold the contact details and what the homeowner described. You still price the work.",
+      },
+      {
+        title: "No invented maintenance offer",
+        body: "A tune-up price or membership is repeated only if you published it.",
+      },
+    ],
+    limitsHeading: "What an HVAC chatbot must not say",
+    limits: [
+      {
+        title: "Honest AI",
+        body: `${HONEST} A missing diagnostic fee, parts price, or coupon is not something the chat should fill in.`,
+      },
+      {
+        title: "It does not dispatch a technician",
+        body: "The widget does not assign a crew or promise an arrival window. Urgent threads wait for a person.",
+      },
+      {
+        title: "It is not a diagnostic tool",
+        body: "The chatbot does not decide what failed inside a furnace or condenser. Equipment advice stays with your team.",
+      },
+    ],
+    stepsHeading: "Set up the chatbot for an HVAC site",
+    steps: [
+      {
+        title: "Create the workspace",
+        body: `Get started is signup. Subscribe to Bizlyro AI at ${PLAN_PRICE} for this one company.`,
+      },
+      {
+        title: "Publish the service facts",
+        body: "List the areas, hours, and services the chat may confirm, plus any fee you are willing to show.",
+      },
+      {
+        title: "Install, then read Leads",
+        body: "Add the widget snippet. New service requests show in Leads. Threads that need the office show in Inbox.",
+      },
+    ],
+    faqsHeading: "HVAC chatbot questions",
+    faqs: [
+      {
+        question: "Can an AI chatbot for HVAC companies quote a repair?",
+        answer:
+          "Only a price you already published. A custom repair total stays with you. The chatbot can store the request and must not invent the number.",
+      },
+      {
+        question: "Will it say I serve a ZIP I never listed?",
+        answer: `${HONEST} If the service area is missing, it should not guess. It can still save the visitor’s details for the office.`,
+      },
+      {
+        question: "What happens when someone reports no heat?",
+        answer:
+          "Published after-hours instructions can be repeated. The thread can wait in Inbox for a person. The chatbot does not dispatch a technician or declare the equipment safe.",
+      },
+      {
+        question: "What does one HVAC company pay?",
+        answer: `Bizlyro AI is ${PLAN_PRICE} for one workspace and one website widget. Get started creates the account, then you subscribe. There is no automatic overage charge.`,
+      },
+    ],
+    relatedHeading: "Contractors, leads, and local service",
+    related: [
+      { href: "/ai-chatbot-for-contractors", label: "AI chatbot for contractors" },
+      { href: "/ai-lead-capture-for-small-business", label: "AI lead capture chatbot" },
+      { href: "/ai-chatbot-for-local-businesses", label: "AI chatbot for local businesses" },
+      { href: "/signup", label: "Get started for $29.99/month" },
+    ],
+    closeHeading: "Catch the service request while the crew is out",
+    closeBody: `Create an account and subscribe to Bizlyro AI for ${PLAN_PRICE}. Publish your service area, and review every HVAC request before you promise a visit.`,
+  },
+  {
     path: "/ai-chatbot-for-contractors",
     label: "AI chatbot for contractors",
     intent: "AI chatbot for contractors",
@@ -421,7 +547,7 @@ export const INTENT_PAGES: readonly SeoLandingPage[] = [
           "Bizlyro AI answers from the services, towns, and hours you put in Knowledge. If the town is listed, the widget can say so. If it is not listed, the assistant should not guess that you will drive there. It can still take the address and the contact details as a lead.",
         ],
         links: [
-          { href: "/ai-lead-capture-for-small-business", label: "AI lead capture for small business" },
+          { href: "/ai-lead-capture-for-small-business", label: "AI lead capture chatbot" },
           { href: "/ai-chatbot-for-local-businesses", label: "AI chatbot for local businesses" },
         ],
       },
@@ -516,7 +642,7 @@ export const INTENT_PAGES: readonly SeoLandingPage[] = [
     ],
     relatedHeading: "Leads and local service businesses",
     related: [
-      { href: "/ai-lead-capture-for-small-business", label: "AI lead capture for small business" },
+      { href: "/ai-lead-capture-for-small-business", label: "AI lead capture chatbot" },
       { href: "/ai-chatbot-for-local-businesses", label: "AI chatbot for local businesses" },
       { href: "/ai-sales-assistant", label: "AI sales assistant" },
       { href: "/signup", label: "Get started for $29.99/month" },
@@ -646,7 +772,7 @@ export const INTENT_PAGES: readonly SeoLandingPage[] = [
     relatedHeading: "Support, leads, and other local clinics",
     related: [
       { href: "/ai-customer-service-for-small-business", label: "AI customer service for small business" },
-      { href: "/ai-lead-capture-for-small-business", label: "AI lead capture for small business" },
+      { href: "/ai-lead-capture-for-small-business", label: "AI lead capture chatbot" },
       { href: "/ai-chatbot-for-local-businesses", label: "AI chatbot for local businesses" },
       { href: "/signup", label: "Get started for $29.99/month" },
     ],

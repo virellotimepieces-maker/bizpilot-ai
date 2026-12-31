@@ -2,7 +2,7 @@
 export const SEO_ROUTES = [
   {
     path: "/ai-customer-service-assistant",
-    label: "AI customer service assistant",
+    label: "AI customer service chatbot",
     blurb:
       "After-hours support from published hours and policies, and when a person takes the thread.",
     homeSectionId: "customer-service",
@@ -44,8 +44,13 @@ export const INTENT_ROUTES = [
   },
   {
     path: "/ai-lead-capture-for-small-business",
-    label: "AI lead capture for small business",
+    label: "AI lead capture chatbot",
     blurb: "Answer the published question, then keep the name, email, and request for you to review.",
+  },
+  {
+    path: "/ai-chatbot-for-hvac-companies",
+    label: "AI chatbot for HVAC companies",
+    blurb: "Service-area and hours answers for heating and cooling sites, plus the service request you still confirm.",
   },
   {
     path: "/ai-chatbot-for-contractors",

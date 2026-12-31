@@ -86,7 +86,7 @@ describe("about page", () => {
     const bizlyro = publicSitemapUrls(BIZLYRO_PUBLIC_ORIGIN).map((entry) => entry.url);
     assert.equal(bizlyro.includes(`${BIZLYRO_PUBLIC_ORIGIN}/about`), true);
     assert.match(sitemapXml(BIZLYRO_PUBLIC_ORIGIN), /<loc>https:\/\/bizlyro\.com\/about<\/loc><lastmod>2026-10-07<\/lastmod>/);
-    assert.equal(publicSitemapUrls().some((entry) => entry.url.endsWith("/about")), false);
+    assert.equal(publicSitemapUrls().some((entry) => entry.url.endsWith("/about")), true);
     const jsonLd = JSON.stringify(aboutPageJsonLd());
     assert.match(jsonLd, /AboutPage/);
     assert.match(jsonLd, /29\.99/);

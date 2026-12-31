@@ -39,15 +39,15 @@ export type SeoLandingPage = {
 
 const customerService: SeoLandingPage = {
   path: "/ai-customer-service-assistant",
-  label: "AI customer service assistant",
-  intent: "AI customer service assistant",
-  title: "AI Customer Service Assistant — Bizlyro AI",
+  label: "AI customer service chatbot",
+  intent: "AI customer service chatbot",
+  title: "AI Customer Service Chatbot — Bizlyro AI",
   description:
-    "Bizlyro AI is an AI customer service assistant for your website. It answers published hours and policies, then hands the thread to you.",
+    "Bizlyro AI is an AI customer service chatbot for your website. It answers published hours and policies, then hands the thread to you.",
   eyebrow: "Customer service",
-  h1: "AI customer service assistant for after-hours questions",
+  h1: "AI customer service chatbot for after-hours questions",
   lede:
-    "Bizlyro AI answers customer-service questions from the hours, policies, and FAQs you publish. A visitor can ask after you have locked the door. When the question needs a person, the thread waits in Inbox instead of receiving a made-up policy.",
+    "Bizlyro AI is an AI customer service chatbot for the hours, policies, and FAQs you publish. A visitor can ask after you have locked the door. When the question needs a person, the thread waits in Inbox instead of receiving a made-up policy.",
   previewHeading: "A sample support answer",
   previewNote:
     "The Saturday hours reply is the kind of published fact this assistant can repeat. The quote row is a different job, covered on the sales guide. Names in this sample are not live customers.",
@@ -56,7 +56,7 @@ const customerService: SeoLandingPage = {
       heading: "Support questions that arrive after you close",
       paragraphs: [
         "A small site still gets “Are you open Saturday?”, “What is your return window?”, and “Do you serve my area?” when nobody is at the desk. A contact form stores the name. It does not answer the question that made someone write.",
-        "An AI customer service assistant is useful when those questions repeat and the safe answer is already written down. Bizlyro AI reads the knowledge published for that workspace and replies in the website widget. It is help for the facts you trained. It is not a claim that a teammate is on duty overnight.",
+        "An AI customer service chatbot is useful when those questions repeat and the safe answer is already written down. Bizlyro AI reads the knowledge published for that workspace and replies in the website widget. It is the customer service assistant for the facts you trained. It is not a claim that a teammate is on duty overnight.",
       ],
     },
     {
@@ -148,7 +148,7 @@ const customerService: SeoLandingPage = {
   faqsHeading: "Support questions",
   faqs: [
     {
-      question: "Will an AI customer service assistant replace my team?",
+      question: "Will an AI customer service chatbot replace my team?",
       answer:
         "No. Bizlyro AI covers published support questions on your website and pauses when a visitor asks for a person or raises a complaint, legal, or medical issue. Your team still replies from Inbox.",
     },
@@ -218,7 +218,7 @@ const salesAssistant: SeoLandingPage = {
       ],
       links: [
         { href: "/#lead-capture", label: "Lead and quote requests" },
-        { href: "/ai-customer-service-assistant", label: "AI customer service assistant" },
+        { href: "/ai-customer-service-assistant", label: "AI customer service chatbot" },
       ],
     },
     {
@@ -311,12 +311,12 @@ const salesAssistant: SeoLandingPage = {
   ],
   relatedHeading: "Support and setup, separate from the sale",
   related: [
-    { href: "/ai-customer-service-assistant", label: "AI customer service assistant" },
+    { href: "/ai-customer-service-assistant", label: "AI customer service chatbot" },
     { href: "/ai-business-assistant", label: "AI business assistant" },
     { href: "/ai-chatbot-for-small-business", label: "AI chatbot for small business" },
     { href: "/#knowledge", label: "Knowledge engine" },
     { href: "/signup", label: "Create a Bizlyro account" },
-    { href: "/ai-lead-capture-for-small-business", label: "AI lead capture for small business" },
+    { href: "/ai-lead-capture-for-small-business", label: "AI lead capture chatbot" },
   ],
   closeHeading: "Capture the request. You close the sale.",
   closeBody:
@@ -345,7 +345,7 @@ const businessAssistant: SeoLandingPage = {
         "This page is the overview. The customer-service guide is hours, policies, and handoff. The sales guide is published offers, quote requests, and leads. The small-business chatbot guide is what to publish and how the widget is installed.",
       ],
       links: [
-        { href: "/ai-customer-service-assistant", label: "AI customer service assistant" },
+        { href: "/ai-customer-service-assistant", label: "AI customer service chatbot" },
         { href: "/ai-sales-assistant", label: "AI sales assistant" },
         { href: "/ai-chatbot-for-small-business", label: "AI chatbot for small business" },
       ],
@@ -456,7 +456,7 @@ const businessAssistant: SeoLandingPage = {
   ],
   relatedHeading: "Specialized Bizlyro guides",
   related: [
-    { href: "/ai-customer-service-assistant", label: "AI customer service assistant" },
+    { href: "/ai-customer-service-assistant", label: "AI customer service chatbot" },
     { href: "/ai-sales-assistant", label: "AI sales assistant" },
     { href: "/ai-chatbot-for-small-business", label: "AI chatbot for small business" },
     { href: "/#pricing", label: "Pricing" },
@@ -517,7 +517,7 @@ const smallBusinessChatbot: SeoLandingPage = {
       ],
       links: [
         { href: "/ai-sales-assistant", label: "AI sales assistant" },
-        { href: "/ai-customer-service-assistant", label: "AI customer service assistant" },
+        { href: "/ai-customer-service-assistant", label: "AI customer service chatbot" },
         { href: "/ai-business-assistant", label: "AI business assistant" },
       ],
     },
@@ -601,7 +601,7 @@ const smallBusinessChatbot: SeoLandingPage = {
   related: [
     { href: "/ai-sales-assistant", label: "AI sales assistant" },
     { href: "/ai-business-assistant", label: "AI business assistant" },
-    { href: "/ai-customer-service-assistant", label: "AI customer service assistant" },
+    { href: "/ai-customer-service-assistant", label: "AI customer service chatbot" },
     { href: "/#pricing", label: "Pricing" },
     { href: "/signup", label: "Get started with Bizlyro" },
     { href: "/ai-website-chatbot-for-small-business", label: "AI website chatbot for small business" },

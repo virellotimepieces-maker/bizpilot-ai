@@ -243,9 +243,9 @@ export const INTEGRATION_ITEMS = [
   },
   {
     name: "Shopify",
-    status: "Not connected",
-    live: false,
-    body: "Not a live integration. Inventory and checkout are not read from Shopify.",
+    status: "Available",
+    live: true,
+    body: "Connect a store to sync catalog facts into this workspace. Checkout stays on Shopify.",
   },
   {
     name: "WooCommerce",
@@ -255,9 +255,9 @@ export const INTEGRATION_ITEMS = [
   },
   {
     name: "Calendar",
-    status: "Not connected",
-    live: false,
-    body: "Appointment rows are requests. Bizlyro AI does not confirm a slot on a calendar.",
+    status: "Available",
+    live: true,
+    body: "Connect Google Calendar to book a time the visitor confirms. Without a connection, appointment requests stay requests.",
   },
 ] as const;
 
@@ -297,7 +297,7 @@ export const FAQ_ITEMS = [
     question: "What happens after 500 AI replies?",
     answer:
       "AI-generated customer replies pause for the rest of the Stripe billing month. The owner is notified. Visitors are offered a person. There is no automatic overage invoice.",
-    guide: { href: "/ai-customer-service-assistant", label: "AI customer service assistant" },
+    guide: { href: "/ai-customer-service-assistant", label: "AI customer service chatbot" },
   },
   {
     id: "email",
