@@ -200,7 +200,7 @@ const salesAssistant: SeoLandingPage = {
       heading: "Sales questions about what you already offer",
       paragraphs: [
         "Visitors ask which service fits, what a published price includes, and whether you cover their situation. A useful AI sales assistant answers from that offer. It does not freelance a new package because a sentence sounded helpful.",
-        "Bizlyro AI uses the offerings and prices in your knowledge, and indexed public pages you connect, for that workspace only. If a price is missing, it should ask you rather than fill one in. Shopify and WooCommerce are not live catalog connections. Inventory and checkout are not read from those platforms.",
+        "Bizlyro AI uses the offerings and prices in your knowledge, and indexed public pages you connect, for that workspace only. If a price is missing, it should ask you rather than fill one in. A workspace can connect Shopify to sync catalog facts. Checkout stays on Shopify. WooCommerce is not connected, so catalog data is not pulled from WooCommerce.",
       ],
     },
     {
@@ -268,7 +268,7 @@ const salesAssistant: SeoLandingPage = {
     },
     {
       title: "Store platforms are not the catalog",
-      body: "Shopify and WooCommerce are not live integrations. Stock and checkout are not pulled from those accounts.",
+      body: "A workspace can connect Shopify to sync catalog facts. Checkout stays on Shopify. WooCommerce is not connected.",
     },
   ],
   stepsHeading: "How to use it for quotes and leads",
@@ -301,7 +301,7 @@ const salesAssistant: SeoLandingPage = {
     {
       question: "Does it read my Shopify or WooCommerce catalog?",
       answer:
-        "No. Those store connections are not live. Put the products, services, and prices you want used into Knowledge, or index the public pages that already state them.",
+        "Shopify catalog facts are used only after that workspace connects the store. Checkout stays on Shopify. WooCommerce is not connected. Without a connected catalog, put the products, services, and prices you want used into Knowledge, or index the public pages that already state them.",
     },
     {
       question: "Can it book a time during a sales chat?",

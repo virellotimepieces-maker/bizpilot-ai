@@ -82,11 +82,12 @@ export const homeMetadata: Metadata = {
 /** Date the four Bizlyro guide pages were rewritten. Other marketing URLs keep their earlier date. */
 export const GUIDE_SITEMAP_LAST_MODIFIED = "2026-10-06T00:00:00.000Z";
 
-/** Date the customer-service, lead-capture, and HVAC pages were updated for search intent. */
+/** Date the customer-service, sales, lead-capture, and HVAC pages were updated. */
 export const INTENT_SITEMAP_LAST_MODIFIED = "2026-12-31T00:00:00.000Z";
 
 const UPDATED_INTENT_PATHS = new Set([
   "/ai-customer-service-assistant",
+  "/ai-sales-assistant",
   "/ai-lead-capture-for-small-business",
   "/ai-chatbot-for-hvac-companies",
 ]);
@@ -96,7 +97,7 @@ const SITEMAP_PATHS: { path: string; priority: number; lastModified: string }[] 
   { path: "/signup", priority: 0.6, lastModified: "2026-12-31T00:00:00.000Z" },
   { path: "/privacy", priority: 0.6, lastModified: "2026-10-02T00:00:00.000Z" },
   { path: "/terms", priority: 0.6, lastModified: "2026-10-02T00:00:00.000Z" },
-  { path: "/product", priority: 0.7, lastModified: "2026-10-07T00:00:00.000Z" },
+  { path: "/product", priority: 0.7, lastModified: "2026-12-31T00:00:00.000Z" },
   { path: "/about", priority: 0.6, lastModified: "2026-10-07T00:00:00.000Z" },
   ...SEO_ROUTES.map((route) => ({
     path: route.path,

@@ -123,7 +123,7 @@ describe("use-case landing pages", () => {
       const entry = urls.find((item) => item.url === url);
       assert.ok(entry, url);
       assert.equal(entry.priority, 0.8);
-      const lastmod = route.path === "/ai-customer-service-assistant" || route.path === "/ai-lead-capture-for-small-business" || route.path === "/ai-chatbot-for-hvac-companies" ? "2026-12-31" : "2026-10-06";
+      const lastmod = route.path === "/ai-customer-service-assistant" || route.path === "/ai-sales-assistant" || route.path === "/ai-lead-capture-for-small-business" || route.path === "/ai-chatbot-for-hvac-companies" ? "2026-12-31" : "2026-10-06";
       assert.equal(entry.lastModified.toISOString().slice(0, 10), lastmod);
       assert.match(xml, new RegExp(`<loc>${url}</loc><lastmod>${lastmod}</lastmod>`));
       assert.match(readFileSync("lib/marketing/seo-routes.ts", "utf8"), new RegExp(route.path));
@@ -150,6 +150,10 @@ describe("use-case landing pages", () => {
     const chatbot = SEO_PAGES.find((page) => page.path === "/ai-chatbot-for-small-business");
     const business = SEO_PAGES.find((page) => page.path === "/ai-business-assistant");
     const sales = SEO_PAGES.find((page) => page.path === "/ai-sales-assistant");
+    assert.ok(sales);
+    assert.match(visibleText(sales), /connect Shopify to sync catalog facts/);
+    assert.match(visibleText(sales), /WooCommerce is not connected/);
+    assert.doesNotMatch(visibleText(sales), /Shopify and WooCommerce are not live/);
     const hrefs = (page: (typeof SEO_PAGES)[number] | undefined) =>
       (page?.sections.flatMap((section) => section.links?.map((link) => link.href) ?? []) ?? []).join(" ");
     assert.match(hrefs(customer), /\/ai-sales-assistant/);

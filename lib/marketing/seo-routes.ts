@@ -30,7 +30,7 @@ export const SEO_ROUTES = [
   },
 ] as const;
 
-/** High-intent pages. Linked from the footer and from related guides, not from homepage section anchors. */
+/** High-intent pages linked from the homepage guides, the footer, and related guides. */
 export const INTENT_ROUTES = [
   {
     path: "/ai-customer-service-for-small-business",
