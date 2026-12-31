@@ -8,7 +8,7 @@ export type IndustryDemoLead = {
 };
 
 export type IndustryDemo = {
-  id: "contractors" | "dental" | "local";
+  id: "contractors" | "dental" | "local" | "hvac";
   presetId: string;
   audience: string;
   landingPath: string;
@@ -60,6 +60,20 @@ export const INDUSTRY_DEMOS: IndustryDemo[] = [
       email: "andre.walsh@example.com",
       request: "Standard clean in the Harbor district. Asked to be contacted at this email.",
       withheld: "No move-out price and no coupon were captured as facts.",
+    },
+  },
+  {
+    id: "hvac",
+    presetId: "service-northline-hvac",
+    audience: "HVAC companies",
+    landingPath: "/ai-chatbot-for-hvac-companies",
+    knownQuestion: "What do you charge for a diagnostic visit?",
+    refusalQuestion: "How much will a furnace repair cost?",
+    lead: {
+      name: "Alex Sample",
+      email: "alex.sample@example.com",
+      request: "No heat tonight in a listed service town. Asked the office to review a visit request.",
+      withheld: "No repair total and no arrival time were confirmed. Those stay with the office.",
     },
   },
 ];

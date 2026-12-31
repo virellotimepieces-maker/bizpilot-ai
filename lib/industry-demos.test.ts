@@ -14,7 +14,7 @@ describe("industry sales demos", () => {
   it("covers contractors, dental clinics, and local service businesses with sample labels", () => {
     assert.deepEqual(
       INDUSTRY_DEMOS.map((demo) => demo.audience),
-      ["Contractors / home services", "Dental clinics", "Local service businesses"],
+      ["Contractors / home services", "Dental clinics", "Local service businesses", "HVAC companies"],
     );
     assert.match(INDUSTRY_DEMO_LABEL, /Sample/);
     assert.match(INDUSTRY_DEMO_LABEL, /demo data/);
@@ -84,6 +84,10 @@ describe("industry sales demos", () => {
     assert.equal(
       demoHrefForSeoPath("/ai-chatbot-for-local-businesses"),
       "/demo?preset=service-cedar-lane",
+    );
+    assert.equal(
+      demoHrefForSeoPath("/ai-chatbot-for-hvac-companies"),
+      "/demo?preset=service-northline-hvac",
     );
     assert.equal(demoHrefForSeoPath("/ai-chatbot-for-small-business"), "/demo");
     assert.equal(demoHrefForSeoPath("/"), "/demo");

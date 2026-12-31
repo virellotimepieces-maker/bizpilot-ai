@@ -2,6 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { INDUSTRY_DEMO_LABEL, industryDemoByPresetId } from "@/lib/industry-demos";
+import { isHvacDemoPreset, replyForHvacDemo } from "@/lib/hvac-demo";
 import { generateReply } from "@/lib/reply-engine";
 import { useWorkspace } from "@/lib/workspace-store";
 import Link from "next/link";
@@ -15,11 +16,27 @@ export function IndustryDemoPanel() {
 
   const replies = useMemo(() => {
     if (!demo || !knowledge) return null;
+    if (isHvacDemoPreset(presetId)) {
+      return {
+        known: replyForHvacDemo({
+          query: demo.knownQuestion,
+          kb: knowledge,
+          lead: null,
+          contact: { name: "", email: "", nonSampleEmail: false },
+        }),
+        refusal: replyForHvacDemo({
+          query: demo.refusalQuestion,
+          kb: knowledge,
+          lead: null,
+          contact: { name: "", email: "", nonSampleEmail: false },
+        }),
+      };
+    }
     return {
       known: generateReply({ query: demo.knownQuestion, kb: knowledge, channel: "chat" }),
       refusal: generateReply({ query: demo.refusalQuestion, kb: knowledge, channel: "chat" }),
     };
-  }, [demo, knowledge]);
+  }, [demo, knowledge, presetId]);
 
   if (!demo || !knowledge || !replies) return null;
 
