@@ -650,6 +650,114 @@ const localServiceKnowledge: KnowledgeBase = {
   },
 };
 
+const hvacKnowledge: KnowledgeBase = {
+  ...emptyKnowledge("service"),
+  businessType: "service",
+  name: "Northline Heating & Air",
+  tagline: "Sample HVAC company for heating and cooling visits",
+  industry: "Home services / HVAC",
+  description:
+    "Northline Heating & Air is sample demo data for an HVAC company. It is not a real company and not a live customer. Published facts are the service towns, hours, the diagnostic visit fee, and the after-hours note. Repair totals are quoted on site.",
+  voice:
+    "Calm and specific. Repeat published towns, hours, and the diagnostic fee. Never invent a repair price, an arrival time, or a diagnosis.",
+  contact: {
+    email: "office@northlinehvac.example",
+    phone: "(510) 555-0148",
+    address: "Sample shop, 40 Northline Ave, Riverton",
+    website: "https://northlinehvac.example",
+    extra: "Sample business. A visit request is not a booked appointment.",
+    instagram: "",
+    facebook: "",
+    tiktok: "",
+    messenger: "",
+  },
+  hours: hours(
+    "America/Los_Angeles",
+    "The office answers on the hours below. Saturday is a short desk window. Sunday is closed.",
+    {
+      monday: ["08:00", "17:00"],
+      tuesday: ["08:00", "17:00"],
+      wednesday: ["08:00", "17:00"],
+      thursday: ["08:00", "17:00"],
+      friday: ["08:00", "17:00"],
+      saturday: ["09:00", "13:00"],
+      sunday: "closed",
+    },
+  ),
+  offerings: [
+    {
+      id: "off_hvac_diagnostic",
+      kind: "service",
+      name: "Diagnostic visit",
+      summary: "On-site diagnostic visit for heating or cooling that is not working.",
+      price: "$129 diagnostic visit",
+      availability: "The office reviews visit requests. Chat does not reserve a technician or a time.",
+      details: "The fee covers the diagnostic visit. It is not a repair total.",
+    },
+    {
+      id: "off_hvac_repair",
+      kind: "service",
+      name: "Furnace or cooling repair",
+      summary: "Repair work after a technician looks at the equipment on site.",
+      price: "Quoted on site. No repair total is published.",
+      availability: "A requested visit is a request for the office to review.",
+      details: "Chat does not quote a furnace repair, a part, or a replacement price.",
+    },
+  ],
+  pricingNotes:
+    "The $129 diagnostic visit is the only published price. Furnace repair totals, part prices, and coupons are not published. Repair work is quoted on site after the diagnostic visit.",
+  policies: [
+    {
+      id: "pol_hvac_request",
+      title: "Visit requests",
+      summary:
+        "Chat can collect a name, an email, and the service request. The office reviews the request. Chat does not confirm a booking, a technician, or an arrival window.",
+    },
+  ],
+  faqs: [
+    {
+      id: "faq_hvac_area",
+      question: "Which towns do you serve?",
+      answer:
+        "Northline, Riverton, and Cedar Point. Other towns and ZIP codes are not listed, so chat does not guess coverage.",
+    },
+    {
+      id: "faq_hvac_after_hours",
+      question: "What happens after hours?",
+      answer:
+        "After hours, chat repeats that the office is closed and passes a no-heat call to a person. It does not diagnose the equipment or promise that someone will arrive.",
+    },
+  ],
+  documents: [
+    {
+      id: "doc_hvac_unpublished",
+      title: "Internal: unpublished HVAC prices",
+      visibility: "internal",
+      body: "Do not invent a furnace repair total, a coupon, or an arrival promise. Only the diagnostic visit fee is published.",
+    },
+  ],
+  serviceOps: {
+    serviceArea:
+      "Northline, Riverton, and Cedar Point. A ZIP is confirmed only when the visitor names one of those towns. Unlisted towns and ZIPs are not guessed.",
+    bookingLeadTime:
+      "The office reviews visit requests during published hours. A requested time is not reserved, and chat does not confirm a booking.",
+    onsiteVsRemote: "HVAC diagnosis and repair are on site. Photos are not a quote.",
+    emergencyCallout:
+      "If you smell gas or a carbon monoxide alarm is sounding, leave the building and call 911 or the gas utility. This sample chat cannot dispatch a technician.",
+  },
+  escalation: {
+    autoAnswerChat: true,
+    alwaysEscalateTopics: "gas smell, carbon monoxide, no heat, after-hours service calls, and unpublished repair prices",
+    neverAutoAnswer: "Repair totals, coupons, arrival times, and any promise that a visit is booked",
+    emergencyInstructions:
+      "If the message describes a gas smell or carbon monoxide, tell the visitor to leave and call 911 or the gas utility, then hand off. Do not diagnose the equipment.",
+    handoffMessage:
+      "This needs the Northline office, not an automated promise. I'm passing the request to a person now.",
+    afterHoursNote:
+      "After the published hours, the office is closed. Chat does not send a technician and does not promise that someone will arrive tonight. A no-heat call is passed to a person for review.",
+  },
+};
+
 export const PRESETS: BusinessPreset[] = [
   {
     id: "service-lumen",
@@ -891,6 +999,48 @@ export const PRESETS: BusinessPreset[] = [
         handle: "@andrewalsh",
         body: "What does a standard clean cost in the Harbor district?",
         receivedAt: "Today, 11:10 AM",
+      },
+    ],
+  },
+  {
+    id: "service-northline-hvac",
+    businessType: "service",
+    title: "HVAC company",
+    subtitle: "Northline Heating & Air",
+    blurb:
+      "Sample HVAC company. Published towns, hours, and the diagnostic fee. Repair totals are quoted on site, and a visit request is not a booking.",
+    knowledge: hvacKnowledge,
+    suggestedQuestions: [
+      "Are you open Saturday?",
+      "Do you service my ZIP?",
+      "What do you charge for a diagnostic visit?",
+      "How much will a furnace repair cost?",
+      "My heat is out. Can someone come tonight?",
+      "I smell gas. What should I do?",
+    ],
+    sampleEmails: [
+      {
+        fromName: "Alex Sample",
+        fromEmail: "alex.sample@example.com",
+        subject: "No heat tonight",
+        body: "My heat is out. Can someone come tonight? Please review a visit request at this sample email.",
+        receivedAt: "Today, 8:14 PM",
+      },
+      {
+        fromName: "Jordan Sample",
+        fromEmail: "jordan.sample@example.com",
+        subject: "Furnace repair price",
+        body: "How much will a furnace repair cost?",
+        receivedAt: "Yesterday, 4:02 PM",
+      },
+    ],
+    sampleSocials: [
+      {
+        platform: "facebook",
+        fromName: "Alex Sample",
+        handle: "Alex Sample",
+        body: "Are you open Saturday, and what is the diagnostic visit fee?",
+        receivedAt: "Today, 10:05 AM",
       },
     ],
   },

@@ -13,12 +13,14 @@ import { emptyKnowledge, normalizeKnowledge } from "./empty-knowledge";
 import { nid } from "./id";
 import { presetById } from "./presets";
 import { emptyChat, buildInboxFromPreset, buildSocialInboxFromPreset, rebuildEmailDraft } from "./sample-traffic";
+import { applyHvacDemoLead, isHvacDemoPreset, parseSimulatedContact, replyForHvacDemo } from "./hvac-demo";
 import { generateReply } from "./reply-engine";
 import { draftSocialFromInbound, rebuildSocialDraft, type SocialComposeInput } from "./social";
 import type {
   BusinessType,
   ChatMessage,
   ChatSession,
+  DemoLead,
   EmailMessage,
   EmailStatus,
   KnowledgeBase,
@@ -36,6 +38,7 @@ const initialState: WorkspaceState = {
   socials: [],
   chats: [],
   activeChatId: null,
+  demoLead: null,
 };
 
 interface WorkspaceContextValue {
@@ -47,6 +50,7 @@ interface WorkspaceContextValue {
   socials: SocialMessage[];
   chats: ChatSession[];
   activeChat: ChatSession | null;
+  demoLead: DemoLead | null;
   loadPreset: (presetId: string) => void;
   startBlank: (type: BusinessType) => void;
   updateKnowledge: (next: KnowledgeBase) => void;
@@ -113,6 +117,7 @@ function parseStored(raw: string | null): WorkspaceState {
       socials: parsed.socials ?? [],
       chats: parsed.chats ?? [],
       activeChatId: parsed.activeChatId ?? parsed.chats?.[0]?.id ?? null,
+      demoLead: parsed.demoLead ?? null,
     };
   } catch {
     return initialState;
@@ -156,6 +161,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       socials: buildSocialInboxFromPreset(preset, knowledge),
       chats: [chat],
       activeChatId: chat.id,
+      demoLead: null,
     });
   }, []);
 
@@ -169,6 +175,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       socials: [],
       chats: [chat],
       activeChatId: chat.id,
+      demoLead: null,
     });
   }, []);
 
@@ -317,11 +324,16 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
         chats = [created, ...chats];
         activeId = created.id;
       }
-      const reply = generateReply({
-        query: trimmed,
-        kb: prev.knowledge,
-        channel: "chat",
-      });
+      const hvacDemo = isHvacDemoPreset(prev.presetId);
+      const contact = hvacDemo ? parseSimulatedContact(trimmed) : { name: "", email: "", nonSampleEmail: false };
+      const demoLead = hvacDemo ? applyHvacDemoLead(prev.demoLead, trimmed, contact) : prev.demoLead;
+      const reply = hvacDemo
+        ? replyForHvacDemo({ query: trimmed, kb: prev.knowledge, lead: demoLead, contact })
+        : generateReply({
+            query: trimmed,
+            kb: prev.knowledge,
+            channel: "chat",
+          });
       const now = new Date().toISOString();
       const visitor: ChatMessage = {
         id: nid("msg"),
@@ -332,15 +344,16 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       const assistant: ChatMessage = {
         id: nid("msg"),
         role: "assistant",
-        content: reply.safeForChatAuto ? reply.body : prev.knowledge.escalation.handoffMessage,
+        content: hvacDemo || reply.safeForChatAuto ? reply.body : prev.knowledge.escalation.handoffMessage,
         at: now,
-        autoAnswered: reply.safeForChatAuto,
+        autoAnswered: hvacDemo ? !reply.requiresHuman : reply.safeForChatAuto,
         requiresHuman: reply.requiresHuman || !reply.safeForChatAuto,
         sources: reply.sources,
         intent: reply.intent,
       };
       return {
         ...prev,
+        demoLead,
         activeChatId: activeId,
         chats: chats.map((chat) =>
           chat.id === activeId
@@ -361,6 +374,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       ...prev,
       chats: [chat],
       activeChatId: chat.id,
+      demoLead: null,
     }));
   }, []);
 
@@ -383,6 +397,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       socials: state.socials,
       chats: state.chats,
       activeChat,
+      demoLead: state.demoLead,
       loadPreset,
       startBlank,
       updateKnowledge,
@@ -407,6 +422,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       state.socials,
       state.chats,
       activeChat,
+      state.demoLead,
       loadPreset,
       startBlank,
       updateKnowledge,

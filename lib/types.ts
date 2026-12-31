@@ -256,6 +256,13 @@ export interface ChatSession {
   waitingOnHuman: boolean;
 }
 
+export interface DemoLead {
+  name: string;
+  email: string;
+  request: string;
+  status: "awaiting_contact" | "held";
+}
+
 export interface WorkspaceState {
   knowledge: KnowledgeBase | null;
   presetId: string | null;
@@ -263,6 +270,7 @@ export interface WorkspaceState {
   socials: SocialMessage[];
   chats: ChatSession[];
   activeChatId: string | null;
+  demoLead: DemoLead | null;
 }
 
 export interface BusinessPreset {

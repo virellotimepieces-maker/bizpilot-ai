@@ -13,7 +13,7 @@ import { PRESETS } from "@/lib/presets";
 import type { BusinessType, ChatMessage, KnowledgeBase } from "@/lib/types";
 import { useWorkspace } from "@/lib/workspace-store";
 import { RotateCcw, Send } from "lucide-react";
-import { FormEvent, useMemo, useState } from "react";
+import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 
 export function ChatStudio() {
   return (
@@ -27,8 +27,15 @@ export function ChatStudio() {
 }
 
 function ChatBody() {
-  const { knowledge, activeChat, sendVisitorMessage, resetChat, presetId } = useWorkspace();
+  const { knowledge, activeChat, sendVisitorMessage, resetChat, presetId, demoLead } = useWorkspace();
   const [draft, setDraft] = useState("");
+  const transcriptRef = useRef<HTMLDivElement>(null);
+  const messageCount = activeChat?.messages.length ?? 0;
+  useEffect(() => {
+    const node = transcriptRef.current;
+    if (!node) return;
+    node.scrollTop = node.scrollHeight;
+  }, [messageCount]);
   if (!knowledge) return null;
 
   const preset = PRESETS.find((p) => p.id === presetId);
@@ -76,7 +83,7 @@ function ChatBody() {
               </div>
               <Badge variant="secondary">Sample data</Badge>
             </div>
-            <div className="flex-1 space-y-3 overflow-y-auto bg-neutral-50 p-4">
+            <div ref={transcriptRef} className="flex-1 space-y-3 overflow-y-auto bg-neutral-50 p-4">
               {(activeChat?.messages.length ?? 0) === 0 && (
                 <div className="rounded-2xl bg-white p-3 text-sm leading-relaxed text-neutral-600 shadow-sm">
                   Hi — I can help with hours, {offeringWord(knowledge.businessType)}, published
@@ -151,23 +158,41 @@ function ChatBody() {
               emergencies, and clinical advice should not.
             </p>
           )}
-          <SampleLead presetId={presetId} />
+          <SampleLead presetId={presetId} demoLead={demoLead} />
         </aside>
       </div>
     </div>
   );
 }
 
-function SampleLead({ presetId }: { presetId: string | null }) {
+function SampleLead({
+  presetId,
+  demoLead,
+}: {
+  presetId: string | null;
+  demoLead: { name: string; email: string; request: string; status: "awaiting_contact" | "held" } | null;
+}) {
   const demo = industryDemoByPresetId(presetId);
   if (!demo) return null;
+  const captured = demo.id === "hvac" && demoLead?.status === "held" ? demoLead : null;
   return (
     <div className="mt-4 rounded-xl border border-primary/30 bg-primary/5 p-3">
-      <p className="text-xs font-medium tracking-wide text-primary uppercase">Owner view — sample lead</p>
-      <p className="mt-2 text-sm font-medium">{demo.lead.name}</p>
-      <p className="text-sm break-all text-muted-foreground">{demo.lead.email}</p>
-      <p className="mt-2 text-sm leading-relaxed">{demo.lead.request}</p>
-      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{demo.lead.withheld}</p>
+      <p className="text-xs font-medium tracking-wide text-primary uppercase">
+        {captured ? "Owner view — captured sample lead" : demo.id === "hvac" ? "Owner view — example lead" : "Owner view — sample lead"}
+      </p>
+      <p className="mt-2 text-sm font-medium">{captured?.name ?? demo.lead.name}</p>
+      <p className="text-sm break-all text-muted-foreground">{captured?.email ?? demo.lead.email}</p>
+      <p className="mt-2 text-sm leading-relaxed">{captured?.request ?? demo.lead.request}</p>
+      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+        {captured
+          ? "This request stays in this browser preview. The office still has to review it. It is not a booking and it is not written to the paid Leads desk."
+          : demo.lead.withheld}
+      </p>
+      {demo.id === "hvac" && demoLead?.status === "awaiting_contact" ? (
+        <p className="mt-2 text-sm leading-relaxed">
+          Waiting for a sample name and an email that ends in @example.com. The request is not booked.
+        </p>
+      ) : null}
     </div>
   );
 }
