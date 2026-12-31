@@ -6,8 +6,8 @@ import { INTENT_ROUTES, SEO_ROUTES } from "@/lib/marketing/seo-routes";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t bg-card">
-      <div className="mx-auto grid w-full min-w-0 max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))]">
+    <footer className="border-t border-[#d5e4f2] bg-[#f7fbff]">
+      <div className="mx-auto grid w-full min-w-0 max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))]">
         <div className="min-w-0">
           <DeskMark href="/" name={PUBLIC_PRODUCT_NAME} mark={PUBLIC_MARK} />
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">

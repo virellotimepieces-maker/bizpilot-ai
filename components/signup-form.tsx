@@ -65,7 +65,7 @@ export function SignupForm() {
   }
 
   return (
-    <div className="min-h-full">
+    <div className="bizlyro-marketing min-h-full">
       <SiteHeader />
       <main className="mx-auto max-w-md px-4 py-12">
         <Card>

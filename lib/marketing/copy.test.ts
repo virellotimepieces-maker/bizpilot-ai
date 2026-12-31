@@ -117,6 +117,10 @@ describe("V2 public landing copy", () => {
     assert.equal(INTEGRATION_ITEMS.find((item) => item.name === "Calendar")?.status, "Available");
     assert.match(INTEGRATION_ITEMS.find((item) => item.name === "Calendar")!.body, /Connect Google Calendar/);
     assert.match(readFileSync("components/marketing-home.tsx", "utf8"), /Gmail, Shopify, and Calendar can be connected/);
+    assert.match(readFileSync("components/marketing-home.tsx", "utf8"), /\/ai-chatbot-for-hvac-companies/);
+    assert.match(readFileSync("components/marketing-home.tsx", "utf8"), /\/demo\?preset=service-northline-hvac/);
+    assert.match(readFileSync("components/product-preview.tsx", "utf8"), /role="tablist"/);
+    assert.match(readFileSync("app/globals.css", "utf8"), /prefers-reduced-motion/);
   });
 
   it("does not invent a free plan or fake social proof in marketing sources", () => {

@@ -14,7 +14,7 @@ export function SeoLanding({ page }: { page: SeoLandingPage }) {
   const demoHref = demoHrefForSeoPath(page.path);
 
   return (
-    <div className="min-h-full min-w-0 overflow-x-hidden">
+    <div className="bizlyro-marketing min-h-full min-w-0 overflow-x-hidden">
       <SiteHeader />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <main className="min-w-0">
