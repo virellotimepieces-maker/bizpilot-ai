@@ -1,5 +1,5 @@
 import type { Metadata, MetadataRoute } from "next";
-import { BIZLYRO_PUBLIC_ORIGIN, PRODUCTION_PUBLIC_ORIGIN } from "@/lib/public-origin";
+import { BIZLYRO_PUBLIC_ORIGIN } from "@/lib/public-origin";
 import { HOME_METADATA, PUBLIC_BRAND_NAME, PUBLIC_PRODUCT_NAME } from "./copy";
 import { INTENT_ROUTES, SEO_ROUTES } from "./seo-routes";
 
@@ -49,7 +49,12 @@ export function bizlyroEntityGraph(
   ];
 }
 
-export const MARKETING_ORIGIN = PRODUCTION_PUBLIC_ORIGIN;
+export const MARKETING_ORIGIN = BIZLYRO_PUBLIC_ORIGIN;
+
+export const privateRobots = {
+  index: false,
+  follow: false,
+} as const;
 
 export const homeMetadata: Metadata = {
   title: HOME_METADATA.title,
@@ -77,33 +82,38 @@ export const homeMetadata: Metadata = {
 /** Date the four Bizlyro guide pages were rewritten. Other marketing URLs keep their earlier date. */
 export const GUIDE_SITEMAP_LAST_MODIFIED = "2026-10-06T00:00:00.000Z";
 
-const SITEMAP_PATHS: { path: string; priority: number; lastModified: string; guide?: boolean }[] = [
-  { path: "", priority: 1, lastModified: "2026-10-02T00:00:00.000Z" },
-  { path: "/signup", priority: 0.6, lastModified: "2026-10-02T00:00:00.000Z" },
-  { path: "/login", priority: 0.6, lastModified: "2026-10-02T00:00:00.000Z" },
-  { path: "/demo", priority: 0.6, lastModified: "2026-10-02T00:00:00.000Z" },
+/** Date the customer-service, lead-capture, and HVAC pages were updated for search intent. */
+export const INTENT_SITEMAP_LAST_MODIFIED = "2026-12-31T00:00:00.000Z";
+
+const UPDATED_INTENT_PATHS = new Set([
+  "/ai-customer-service-assistant",
+  "/ai-lead-capture-for-small-business",
+  "/ai-chatbot-for-hvac-companies",
+]);
+
+const SITEMAP_PATHS: { path: string; priority: number; lastModified: string }[] = [
+  { path: "", priority: 1, lastModified: "2026-12-31T00:00:00.000Z" },
+  { path: "/signup", priority: 0.6, lastModified: "2026-12-31T00:00:00.000Z" },
   { path: "/privacy", priority: 0.6, lastModified: "2026-10-02T00:00:00.000Z" },
   { path: "/terms", priority: 0.6, lastModified: "2026-10-02T00:00:00.000Z" },
-  { path: "/product", priority: 0.7, lastModified: "2026-10-07T00:00:00.000Z", guide: true },
-  { path: "/about", priority: 0.6, lastModified: "2026-10-07T00:00:00.000Z", guide: true },
+  { path: "/product", priority: 0.7, lastModified: "2026-10-07T00:00:00.000Z" },
+  { path: "/about", priority: 0.6, lastModified: "2026-10-07T00:00:00.000Z" },
   ...SEO_ROUTES.map((route) => ({
     path: route.path,
     priority: 0.8,
-    lastModified: GUIDE_SITEMAP_LAST_MODIFIED,
-    guide: true,
+    lastModified: UPDATED_INTENT_PATHS.has(route.path) ? INTENT_SITEMAP_LAST_MODIFIED : GUIDE_SITEMAP_LAST_MODIFIED,
   })),
   ...INTENT_ROUTES.map((route) => ({
     path: route.path,
     priority: 0.8,
-    lastModified: GUIDE_SITEMAP_LAST_MODIFIED,
-    guide: true,
+    lastModified: UPDATED_INTENT_PATHS.has(route.path) ? INTENT_SITEMAP_LAST_MODIFIED : GUIDE_SITEMAP_LAST_MODIFIED,
   })),
 ];
 
 export function publicSitemapUrls(origin: string = MARKETING_ORIGIN) {
-  const base = origin.replace(/\/$/, "");
-  const entries = base === BIZLYRO_PUBLIC_ORIGIN ? SITEMAP_PATHS : SITEMAP_PATHS.filter((entry) => !entry.guide);
-  return entries.map((entry) => ({
+  void origin;
+  const base = BIZLYRO_PUBLIC_ORIGIN;
+  return SITEMAP_PATHS.map((entry) => ({
     url: `${base}${entry.path}`,
     lastModified: new Date(entry.lastModified),
     changeFrequency: "weekly" as const,
@@ -131,13 +141,13 @@ export function sitemapXml(origin: string = MARKETING_ORIGIN) {
 }
 
 export function marketingRobots(origin: string = MARKETING_ORIGIN): MetadataRoute.Robots {
-  const base = origin.replace(/\/$/, "");
+  void origin;
   return {
     rules: {
       userAgent: "*",
       allow: "/",
       disallow: ["/api/", "/app/", "/account", "/billing", "/embed/"],
     },
-    sitemap: `${base}/sitemap.xml`,
+    sitemap: `${BIZLYRO_PUBLIC_ORIGIN}/sitemap.xml`,
   };
 }
