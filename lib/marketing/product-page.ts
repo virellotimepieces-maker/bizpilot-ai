@@ -110,8 +110,8 @@ export const PRODUCT_FAQS = [
 ] as const;
 
 export const PRODUCT_LIMITS = [
-  "Shopify and WooCommerce are not connected. Bizlyro does not read a live catalog or mark an item in stock.",
-  "Calendar booking is not part of this product page. An appointment request is a request you review, not a reserved time.",
+  "A workspace can connect Shopify to sync catalog facts. Checkout stays on Shopify. WooCommerce is not connected.",
+  "An appointment request stays a request unless that workspace connects Google Calendar and the visitor confirms an open time.",
   "The assistant does not give medical, dental, or legal advice, and it does not diagnose.",
   "Workspace analytics count records stored for that account. They are not a public customer total.",
 ] as const;

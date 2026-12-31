@@ -123,8 +123,9 @@ describe("use-case landing pages", () => {
       const entry = urls.find((item) => item.url === url);
       assert.ok(entry, url);
       assert.equal(entry.priority, 0.8);
-      assert.equal(entry.lastModified.toISOString().slice(0, 10), "2026-10-06");
-      assert.match(xml, new RegExp(`<loc>${url}</loc><lastmod>2026-10-06</lastmod>`));
+      const lastmod = route.path === "/ai-customer-service-assistant" || route.path === "/ai-sales-assistant" || route.path === "/ai-lead-capture-for-small-business" || route.path === "/ai-chatbot-for-hvac-companies" ? "2026-12-31" : "2026-10-06";
+      assert.equal(entry.lastModified.toISOString().slice(0, 10), lastmod);
+      assert.match(xml, new RegExp(`<loc>${url}</loc><lastmod>${lastmod}</lastmod>`));
       assert.match(readFileSync("lib/marketing/seo-routes.ts", "utf8"), new RegExp(route.path));
       const pageSource = readFileSync(`app${route.path}/page.tsx`, "utf8");
       assert.match(pageSource, new RegExp(`seoPageByPath\\("${route.path}"\\)`));
@@ -133,6 +134,7 @@ describe("use-case landing pages", () => {
     const home = readFileSync("components/marketing-home.tsx", "utf8");
     const footer = readFileSync("components/site-footer.tsx", "utf8");
     assert.match(home, /SEO_ROUTES\.map/);
+    assert.match(home, /INTENT_ROUTES\.map/);
     assert.match(home, /href=\{route\.path\}/);
     assert.match(home, /<SectionGuide sectionId="product" \/>/);
     assert.match(home, /<SectionGuide sectionId=\{item\.id\} \/>/);
@@ -148,6 +150,10 @@ describe("use-case landing pages", () => {
     const chatbot = SEO_PAGES.find((page) => page.path === "/ai-chatbot-for-small-business");
     const business = SEO_PAGES.find((page) => page.path === "/ai-business-assistant");
     const sales = SEO_PAGES.find((page) => page.path === "/ai-sales-assistant");
+    assert.ok(sales);
+    assert.match(visibleText(sales), /connect Shopify to sync catalog facts/);
+    assert.match(visibleText(sales), /WooCommerce is not connected/);
+    assert.doesNotMatch(visibleText(sales), /Shopify and WooCommerce are not live/);
     const hrefs = (page: (typeof SEO_PAGES)[number] | undefined) =>
       (page?.sections.flatMap((section) => section.links?.map((link) => link.href) ?? []) ?? []).join(" ");
     assert.match(hrefs(customer), /\/ai-sales-assistant/);
@@ -160,8 +166,14 @@ describe("use-case landing pages", () => {
     assert.equal(new Set(SEO_PAGES.map((page) => page.benefitsHeading)).size, SEO_PAGES.length);
     const operational = publicSitemapUrls();
     for (const route of [...SEO_ROUTES, ...INTENT_ROUTES]) {
-      assert.equal(operational.some((entry) => entry.url.endsWith(route.path)), false, route.path);
+      assert.equal(operational.some((entry) => entry.url === `${BIZLYRO_PUBLIC_ORIGIN}${route.path}`), true, route.path);
     }
+    const leads = SEO_PAGES.find((page) => page.path === "/ai-lead-capture-for-small-business");
+    const hvac = SEO_PAGES.find((page) => page.path === "/ai-chatbot-for-hvac-companies");
+    assert.match(customer?.title ?? "", /AI Customer Service Chatbot/);
+    assert.match(leads?.title ?? "", /AI Lead Capture Chatbot/);
+    assert.match(hvac?.h1 ?? "", /AI chatbot for HVAC companies/);
+    assert.match(readFileSync("app/ai-chatbot-for-hvac-companies/page.tsx", "utf8"), /ai-chatbot-for-hvac-companies/);
     for (const phrase of FORBIDDEN) {
       for (const file of ["lib/marketing/seo-pages.ts", "lib/marketing/intent-pages.ts"]) {
         assert.equal(readFileSync(file, "utf8").includes(phrase), false, `${file} contains "${phrase}"`);

@@ -29,7 +29,7 @@ import {
   publicSitemapUrls,
   sitemapXml,
 } from "./site";
-import { BIZLYRO_PUBLIC_ORIGIN, PRODUCTION_PUBLIC_ORIGIN } from "@/lib/public-origin";
+import { BIZLYRO_PUBLIC_ORIGIN } from "@/lib/public-origin";
 
 const FORBIDDEN = [
   "Start Free",
@@ -110,9 +110,13 @@ describe("V2 public landing copy", () => {
     const future = INTEGRATION_ITEMS.filter((item) => !item.live);
     assert.deepEqual(
       future.map((item) => item.name),
-      ["Shopify", "WooCommerce", "Calendar"],
+      ["WooCommerce"],
     );
     assert.ok(future.every((item) => item.status === "Not connected"));
+    assert.equal(INTEGRATION_ITEMS.find((item) => item.name === "Shopify")?.status, "Available");
+    assert.equal(INTEGRATION_ITEMS.find((item) => item.name === "Calendar")?.status, "Available");
+    assert.match(INTEGRATION_ITEMS.find((item) => item.name === "Calendar")!.body, /Connect Google Calendar/);
+    assert.match(readFileSync("components/marketing-home.tsx", "utf8"), /Gmail, Shopify, and Calendar can be connected/);
   });
 
   it("does not invent a free plan or fake social proof in marketing sources", () => {
@@ -231,19 +235,10 @@ describe("V2 public landing copy", () => {
 
   it("lists only public marketing URLs on the sitemap", () => {
     const urls = publicSitemapUrls().map((entry) => entry.url);
-    assert.ok(urls.includes(PRODUCTION_PUBLIC_ORIGIN));
-    assert.ok(urls.includes(`${PRODUCTION_PUBLIC_ORIGIN}/signup`));
-    assert.ok(urls.includes(`${PRODUCTION_PUBLIC_ORIGIN}/privacy`));
-    assert.equal(urls.some((url) => url.includes("/ai-customer-service-assistant")), false);
-    assert.equal(urls.some((url) => url.includes("/ai-sales-assistant")), false);
-    assert.equal(urls.some((url) => url.includes("/ai-business-assistant")), false);
-    assert.equal(urls.some((url) => url.includes("/ai-chatbot-for-small-business")), false);
-    assert.equal(urls.some((url) => url.includes("/ai-customer-service-for-small-business")), false);
-    assert.equal(urls.some((url) => url.includes("/ai-website-chatbot-for-small-business")), false);
-    assert.equal(urls.some((url) => url.includes("/ai-lead-capture-for-small-business")), false);
-    assert.equal(urls.some((url) => url.includes("/ai-chatbot-for-contractors")), false);
-    assert.equal(urls.some((url) => url.includes("/ai-chatbot-for-dental-clinics")), false);
-    assert.equal(urls.some((url) => url.includes("/ai-chatbot-for-local-businesses")), false);
+    assert.ok(urls.includes(BIZLYRO_PUBLIC_ORIGIN));
+    assert.ok(urls.includes(`${BIZLYRO_PUBLIC_ORIGIN}/signup`));
+    assert.ok(urls.includes(`${BIZLYRO_PUBLIC_ORIGIN}/privacy`));
+    assert.equal(urls.some((url) => url.includes("/login") || url.includes("/demo")), false);
     assert.equal(
       urls.some((url) => url.includes("/app") || url.includes("/api")),
       false,
@@ -252,8 +247,6 @@ describe("V2 public landing copy", () => {
     assert.deepEqual(bizlyro, [
       "https://bizlyro.com",
       "https://bizlyro.com/signup",
-      "https://bizlyro.com/login",
-      "https://bizlyro.com/demo",
       "https://bizlyro.com/privacy",
       "https://bizlyro.com/terms",
       "https://bizlyro.com/product",
@@ -265,10 +258,12 @@ describe("V2 public landing copy", () => {
       "https://bizlyro.com/ai-customer-service-for-small-business",
       "https://bizlyro.com/ai-website-chatbot-for-small-business",
       "https://bizlyro.com/ai-lead-capture-for-small-business",
+      "https://bizlyro.com/ai-chatbot-for-hvac-companies",
       "https://bizlyro.com/ai-chatbot-for-contractors",
       "https://bizlyro.com/ai-chatbot-for-dental-clinics",
       "https://bizlyro.com/ai-chatbot-for-local-businesses",
     ]);
+    assert.deepEqual(urls, bizlyro);
     assert.equal(bizlyro.some((url) => url.includes("mybizpilotai.com")), false);
     const xml = sitemapXml(BIZLYRO_PUBLIC_ORIGIN);
     assert.match(xml, /^<\?xml version="1\.0" encoding="UTF-8"\?>/);
@@ -290,17 +285,22 @@ describe("V2 public landing copy", () => {
     assert.equal(homeMetadata.openGraph && "url" in homeMetadata.openGraph ? homeMetadata.openGraph.url : "", BIZLYRO_PUBLIC_ORIGIN);
     assert.equal(homeMetadata.twitter && "title" in homeMetadata.twitter ? homeMetadata.twitter.title : "", HOME_METADATA.title);
     const existing = marketingRobots();
-    assert.equal(existing.sitemap, `${PRODUCTION_PUBLIC_ORIGIN}/sitemap.xml`);
+    assert.equal(existing.sitemap, `${BIZLYRO_PUBLIC_ORIGIN}/sitemap.xml`);
     assert.equal(existing.host, undefined);
     const sitemapSource = readFileSync("app/sitemap.xml/route.ts", "utf8");
     const robotsSource = readFileSync("app/robots.ts", "utf8");
     const layoutSource = readFileSync("app/layout.tsx", "utf8");
-    assert.match(sitemapSource, /publicOriginForHost/);
+    assert.match(sitemapSource, /sitemapXml\(\)/);
     assert.match(sitemapSource, /application\/xml; charset=utf-8/);
     assert.match(sitemapSource, /Content-Length/);
-    assert.match(robotsSource, /requestPublicOrigin/);
+    assert.match(robotsSource, /marketingRobots\(\)/);
     assert.match(layoutSource, /requestPublicOrigin/);
     assert.doesNotMatch(sitemapSource, /mybizpilotai\.com/);
     assert.doesNotMatch(robotsSource, /mybizpilotai\.com/);
+    assert.match(readFileSync("proxy.ts", "utf8"), /canonicalMarketingRedirect/);
+    assert.match(readFileSync("app/login/page.tsx", "utf8"), /index: false/);
+    assert.match(readFileSync("app/demo/layout.tsx", "utf8"), /index: false/);
+    assert.match(readFileSync("app/app/layout.tsx", "utf8"), /privateRobots/);
+    assert.match(readFileSync("app/embed/[widgetKey]/layout.tsx", "utf8"), /privateRobots/);
   });
 });

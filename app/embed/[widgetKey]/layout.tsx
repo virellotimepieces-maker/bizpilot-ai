@@ -1,3 +1,12 @@
+import { privateRobots } from "@/lib/marketing/site";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Bizlyro AI website chat",
+  description: "Embedded Bizlyro AI website chat for a subscribed workspace.",
+  robots: privateRobots,
+};
+
 export default function EmbedLayout({ children }: { children: React.ReactNode }) {
   return (
     <>

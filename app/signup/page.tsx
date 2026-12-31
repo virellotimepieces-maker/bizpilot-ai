@@ -1,9 +1,12 @@
 import { SignupForm } from "@/components/signup-form";
-import type { Metadata } from "next";
+import { utilityMetadata } from "@/lib/marketing/utility-metadata";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "https://bizlyro.com/signup" },
-};
+export const metadata = utilityMetadata({
+  title: "Create a Bizlyro AI account",
+  description:
+    "Create a Bizlyro AI account for one business workspace. Subscribe to unlock the dashboard and website widget.",
+  path: "/signup",
+});
 
 export default function SignupPage() {
   return <SignupForm />;

@@ -26,7 +26,7 @@ import {
   WIDGET_POINTS,
   formatPlanPriceUsd,
 } from "@/lib/marketing/copy";
-import { SEO_ROUTES } from "@/lib/marketing/seo-routes";
+import { INTENT_ROUTES, SEO_ROUTES } from "@/lib/marketing/seo-routes";
 import { bizlyroEntityGraph } from "@/lib/marketing/site";
 import { BIZLYRO_PUBLIC_ORIGIN } from "@/lib/public-origin";
 import { BIZPILOT_PRO } from "@/lib/plan";
@@ -241,6 +241,14 @@ export async function MarketingHome() {
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{route.blurb}</p>
                 </li>
               ))}
+              {INTENT_ROUTES.map((route) => (
+                <li key={route.path} className="min-w-0 rounded-lg border bg-card p-5">
+                  <Link className="font-medium underline-offset-2 hover:underline" href={route.path}>
+                    {route.label}
+                  </Link>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{route.blurb}</p>
+                </li>
+              ))}
             </ul>
           </div>
         </section>
@@ -348,7 +356,7 @@ export async function MarketingHome() {
           <div className={wrapClass}>
             <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">Integrations</p>
             <h2 className="font-heading mt-2 max-w-2xl text-2xl tracking-tight sm:text-3xl">
-              Gmail is live to connect. Store and calendar apps are not.
+              Gmail, Shopify, and Calendar can be connected. WooCommerce is not.
             </h2>
             <ul className="mt-8 grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {INTEGRATION_ITEMS.map((item) => (

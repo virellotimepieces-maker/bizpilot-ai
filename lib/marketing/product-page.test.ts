@@ -66,6 +66,10 @@ describe("product launch page", () => {
     assert.match(source, /\$29\.99/);
     assert.match(source, /24\/7/);
     assert.match(PRODUCT_HONEST, /never invents unknown prices, policies, promotions, or business facts/i);
+    assert.match(source, /A workspace can connect Shopify to sync catalog facts/);
+    assert.match(source, /WooCommerce is not connected/);
+    assert.match(source, /connects Google Calendar/);
+    assert.doesNotMatch(source, /Shopify and WooCommerce are not connected/);
     assert.match(readFileSync("components/site-footer.tsx", "utf8"), /href="\/product"/);
     const visible = [
       PRODUCT_PAGE.h1,
@@ -75,8 +79,8 @@ describe("product launch page", () => {
     assert.ok(visible.split(/\s+/).length >= 80);
     const bizlyro = publicSitemapUrls(BIZLYRO_PUBLIC_ORIGIN).map((entry) => entry.url);
     assert.equal(bizlyro.includes(`${BIZLYRO_PUBLIC_ORIGIN}/product`), true);
-    assert.match(sitemapXml(BIZLYRO_PUBLIC_ORIGIN), /<loc>https:\/\/bizlyro\.com\/product<\/loc><lastmod>2026-10-07<\/lastmod>/);
-    assert.equal(publicSitemapUrls().some((entry) => entry.url.endsWith("/product")), false);
+    assert.match(sitemapXml(BIZLYRO_PUBLIC_ORIGIN), /<loc>https:\/\/bizlyro\.com\/product<\/loc><lastmod>2026-12-31<\/lastmod>/);
+    assert.equal(publicSitemapUrls().some((entry) => entry.url.endsWith("/product")), true);
     const jsonLd = JSON.stringify(productPageJsonLd());
     assert.match(jsonLd, /"@type":"WebPage"/);
     assert.match(jsonLd, /"@type":"FAQPage"/);
