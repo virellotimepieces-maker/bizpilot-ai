@@ -130,10 +130,10 @@
     @apply border-border outline-ring/50;
   }
   html {
-    @apply overflow-x-hidden font-sans;
+    @apply overflow-x-clip font-sans;
   }
   body {
-    @apply min-w-0 overflow-x-hidden bg-background text-foreground antialiased;
+    @apply min-w-0 overflow-x-clip bg-background text-foreground antialiased;
   }
   .font-heading {
     font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
