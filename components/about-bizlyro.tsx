@@ -20,7 +20,7 @@ export function AboutBizlyro() {
   const jsonLd = JSON.stringify(aboutPageJsonLd()).replace(/</g, "\\u003c");
 
   return (
-    <div className="min-h-full min-w-0 overflow-x-hidden">
+    <div className="bizlyro-marketing min-h-full min-w-0 overflow-x-clip">
       <SiteHeader />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <main className="min-w-0">

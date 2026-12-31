@@ -15,7 +15,7 @@ export const metadata = {
 
 export default function NotFound() {
   return (
-    <div className="min-h-full">
+    <div className="bizlyro-marketing min-h-full">
       <SiteHeader />
       <main className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
         <h1 className="font-heading text-4xl tracking-tight">Page not found</h1>

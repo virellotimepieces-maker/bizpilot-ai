@@ -84,15 +84,56 @@
   --sidebar-ring: oklch(0.52 0.14 264);
 }
 
+.bizlyro-marketing {
+  --background: #ffffff;
+  --foreground: #0b1f3a;
+  --card: #ffffff;
+  --card-foreground: #0b1f3a;
+  --primary: #123a73;
+  --primary-foreground: #ffffff;
+  --secondary: #eef5fb;
+  --secondary-foreground: #0b1f3a;
+  --muted: #f4f8fc;
+  --muted-foreground: #4d6480;
+  --accent: #e7f1fb;
+  --accent-foreground: #123a73;
+  --border: #d5e4f2;
+  --input: #d5e4f2;
+  --ring: #2f6fad;
+  background: #ffffff;
+  color: #0b1f3a;
+}
+
+.bizlyro-rise {
+  animation: bizlyro-rise 520ms ease both;
+}
+
+@keyframes bizlyro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bizlyro-rise {
+    animation: none;
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
   html {
-    @apply overflow-x-hidden font-sans;
+    @apply overflow-x-clip font-sans;
   }
   body {
-    @apply min-w-0 overflow-x-hidden bg-background text-foreground antialiased;
+    @apply min-w-0 overflow-x-clip bg-background text-foreground antialiased;
   }
   .font-heading {
     font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
