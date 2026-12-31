@@ -29,7 +29,7 @@ export function SiteHeader({
           <DeskMark href="/" name={PUBLIC_PRODUCT_NAME} mark={PUBLIC_MARK} />
           <StoreLiveHeaderBadge />
         </div>
-        <nav className="hidden min-w-0 items-center gap-1 md:flex" aria-label="Site">
+        <nav className="hidden min-w-0 items-center gap-1 lg:flex" aria-label="Site">
           {landing
             ? LANDING_NAV.map((item) => (
                 <Button
@@ -71,7 +71,7 @@ export function SiteHeader({
           type="button"
           variant="outline"
           size="sm"
-          className="md:hidden"
+          className="lg:hidden"
           aria-expanded={open}
           aria-controls="site-menu"
           onClick={() => setOpen((value) => !value)}
@@ -80,7 +80,7 @@ export function SiteHeader({
         </Button>
       </div>
       {open ? (
-        <nav id="site-menu" className="grid gap-2 border-t border-[#d5e4f2] px-4 py-3 md:hidden" aria-label="Site menu">
+        <nav id="site-menu" className="grid gap-2 border-t border-[#d5e4f2] bg-white px-4 py-3 lg:hidden" aria-label="Site menu">
           {landing
             ? LANDING_NAV.map((item) => (
                 <a key={item.href} className="rounded-md px-2 py-2 text-sm font-medium" href={item.href} onClick={() => setOpen(false)}>
